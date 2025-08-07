@@ -1,0 +1,2590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Blue5Green</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link
+href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,100..900;1,100..900&display=swap"
+rel="stylesheet"
+/>
+<link
+href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css"
+rel="stylesheet"
+integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr"
+crossorigin="anonymous"
+/>
+</head>
+<style>
+* {
+margin: 0;
+padding: 0;
+box-sizing: border-box;
+}
+body {
+font-family: "Archivo", "Inter", -apple-system, BlinkMacSystemFont,
+"Segoe UI", Roboto, sans-serif;
+line-height: 1.6;
+}
+/* Header Styles */
+.header {
+background: white;
+box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+position: fixed;
+width: 100%;
+top: 0;
+z-index: 1000;
+}
+.nav-container {
+max-width: 1300px;
+margin: 0 auto;
+display: flex;
+justify-content: space-between;
+align-items: center;
+padding: 0 20px;
+height: 65px;
+}
+.logo {
+display: flex;
+align-items: center;
+}
+.logo img {
+height: 44px;
+}
+.nav-menu {
+display: flex;
+list-style: none;
+gap: 30px;
+margin-top: 15px;
+}
+.nav-item {
+position: relative;
+}
+.nav-link {
+text-decoration: none;
+font-size: 16px;
+font-weight: 500;
+color: #2e2e2e;
+padding: 10px 0;
+display: flex;
+align-items: center;
+transition: color 0.3s ease;
+}
+.nav-link:hover {
+color: #055797;
+}
+.dropdown-arrow {
+width: 12px;
+height: 12px;
+transition: transform 0.3s ease;
+}
+.nav-item:hover .dropdown-arrow {
+transform: rotate(180deg);
+}
+.mega-menu {
+position: absolute;
+top: 100%;
+left: -100px;
+background: white;
+box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+border-radius: 8px;
+padding: 0;
+opacity: 0;
+visibility: hidden;
+transform: translateY(-10px);
+transition: all 0.3s ease;
+width: 600px;
+display: flex;
+}
+.nav-item:hover .mega-menu {
+opacity: 1;
+visibility: visible;
+transform: translateY(0);
+}
+.mega-menu-left {
+flex: 1;
+padding: 30px;
+background: white;
+border-radius: 8px 0 0 8px;
+}
+.mega-menu-right {
+flex: 1;
+padding: 30px;
+background: #055797;
+border-radius: 0 8px 8px 0;
+color: white;
+}
+.mega-menu-item {
+display: block;
+padding: 12px 0;
+color: #374151;
+text-decoration: none;
+border-bottom: 1px solid #f3f4f6;
+transition: color 0.3s ease;
+}
+.mega-menu-item:hover {
+color: black;
+text-decoration: underline;
+font-weight: bold;
+}
+.mega-menu-item:last-child {
+border-bottom: none;
+font-weight: bold;
+}
+.mega-menu-right .mega-menu-item {
+color: white;
+border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+.mega-menu-right .mega-menu-item:hover {
+color: white;
+}
+.btn-service {
+position: relative;
+display: inline-block;
+padding: 14.5px 36px;
+font-size: 16px;
+border-radius: 3px;
+font-weight: 600;
+color: white;
+background-color: #055797;
+border: none;
+cursor: pointer;
+overflow: hidden;
+z-index: 1;
+transition: color 0.3s ease;
+}
+.btn-service::before {
+content: "";
+position: absolute;
+top: 0;
+left: 0;
+height: 100%;
+width: 0;
+background-color: white;
+z-index: -1;
+transition: width 0.4s ease;
+}
+.btn-service:hover::before {
+width: 100%;
+}
+.btn-service:hover {
+color: black;
+text-decoration: underline;
+}
+.btn-area {
+width: 100%;
+text-align: center;
+margin-top: 20px;
+}
+.contact-button {
+position: relative;
+padding: 10px 36px;
+font-size: 16px;
+border-radius: 3px;
+font-weight: 600;
+color: white;
+background-color: #009229;
+border: none;
+cursor: pointer;
+overflow: hidden;
+z-index: 1;
+transition: color 0.3s ease;
+}
+.contact-button::before {
+content: "";
+position: absolute;
+top: 0;
+left: 0;
+height: 100%;
+width: 0;
+background-color: #055797;
+z-index: -1;
+transition: width 0.4s ease;
+}
+.contact-button:hover::before {
+width: 100%;
+}
+.contact-button:hover {
+color: white;
+}
+/* Main Section Styles */
+.main-section {
+position: relative;
+height: 100vh;
+overflow: hidden;
+margin-top: 70px;
+}
+.carousel-container {
+position: relative;
+width: 100%;
+height: 100%;
+}
+.carousel-slide {
+position: absolute;
+top: 0;
+left: 0;
+width: 100%;
+height: 100%;
+opacity: 0;
+transform: translateX(100%);
+transition: all 0.8s ease-in-out;
+}
+.carousel-slide.active {
+opacity: 1;
+transform: translateX(0);
+}
+.carousel-slide.prev {
+transform: translateX(-100%);
+}
+.carousel-slide.next {
+transform: translateX(100%);
+}
+.video-background {
+position: absolute;
+top: 0;
+left: 0;
+width: 100%;
+height: 100%;
+z-index: 1;
+}
+.video-background video {
+width: 100%;
+height: 100%;
+object-fit: cover;
+}
+.video-overlay {
+position: absolute;
+top: 0;
+left: 0;
+width: 100%;
+height: 100%;
+background: radial-gradient(
+91.93% 150.64% at 59.24% 56.2%,
+#055797 0,
+rgba(5, 87, 151, 0.6) 43.55%,
+rgba(5, 87, 151, 0.4) 71.71%,
+rgba(5, 87, 151, 0) 100%
+);
+z-index: 2;
+}
+.main-content {
+position: relative;
+z-index: 3;
+height: 100%;
+display: flex;
+align-items: center;
+max-width: 1400px;
+margin: 0 auto;
+padding: 0 20px;
+}
+.content-left {
+flex: 1;
+padding-right: 30px;
+}
+.main-image {
+  width: 100%;
+  max-width: 350px; /* Reduced from 400px */
+  height: auto;
+  object-fit: contain; /* Added to maintain aspect ratio */
+}
+.content-right {
+flex: 1.5;
+color: white;
+}
+.main-title {
+font-size: 3.625rem;
+font-weight: 800;
+line-height: 3.75rem;
+margin-bottom: 16px;
+}
+.main-subtitle {
+font-size: 1.125rem;
+line-height: 1.563rem;
+margin-bottom: 25px;
+font-weight: 400;
+opacity: 0.9;
+}
+.get-started-btn {
+position: relative;
+display: inline-block;
+padding: 14.5px 36px;
+font-size: 16px;
+color: black;
+font-weight: 700;
+background-color: white;
+border: none;
+cursor: pointer;
+overflow: hidden;
+z-index: 1;
+transition: color 0.3s ease;
+border-radius: 4px;
+}
+.get-started-btn::before {
+content: "";
+position: absolute;
+top: 0;
+left: 0;
+height: 100%;
+width: 0;
+background-color: #009229;
+z-index: -1;
+transition: width 0.4s ease;
+}
+.get-started-btn:hover::before {
+width: 100%;
+}
+.get-started-btn:hover {
+color: white;
+}
+/* Navigation Controls - Fixed positioning as per design */
+.nav-controls {
+position: absolute;
+right: 300px;
+top: 72%;
+transform: translateY(-50%);
+z-index: 4;
+display: flex;
+flex-direction: row;
+gap: 18px;
+}
+.nav-btn {
+width: 95px;
+height: 60px;
+background: rgba(255, 255, 255, 0.1);
+border: 2px solid rgba(255, 255, 255, 0.3);
+color: white;
+cursor: pointer;
+border-radius: 4px;
+display: flex;
+align-items: center;
+justify-content: center;
+transition: all 0.3s ease;
+}
+.nav-btn:hover {
+background: rgba(255, 255, 255, 0.2);
+border-color: rgba(255, 255, 255, 0.5);
+}
+/* Pagination Dots */
+.pagination-dots {
+position: absolute;
+bottom: 238px;
+left: 48%;
+transform: translateX(-50%);
+z-index: 4;
+display: flex;
+gap: 16px;
+}
+.dot {
+width: 14px;
+height: 14px;
+border-radius: 50%;
+background: rgba(255, 255, 255, 0.5);
+cursor: pointer;
+transition: all 0.3s ease;
+}
+.dot.active {
+background: white;
+}
+.dot:hover {
+background: rgba(255, 255, 255, 0.8);
+}
+
+/* We Build Section - Fixed background transparency */
+.build-wrapper {
+  background-color: #1a1a1a; /* Changed from #000 to a solid dark color */
+  position: relative;
+  margin-top: -55px;
+  z-index: 1;
+  border-top-right-radius: 40px;
+  border-top-left-radius: 40px;
+  min-height: 100vh;
+  overflow: hidden;
+}
+.build-wrapper .video-player {
+position: absolute;
+top: 0;
+left: 0;
+width: 100%;
+height: 100%;
+object-fit: cover;
+border-top-right-radius: 40px;
+border-top-left-radius: 40px;
+z-index: 1;
+}
+.build-wrapper:after {
+content: "";
+display: block;
+position: absolute;
+top: 0;
+left: 0;
+width: 100%;
+height: 100%;
+background: linear-gradient(
+270deg,
+rgba(5, 87, 151, 0) 0%,
+rgba(89, 14, 226, 0.8) 100%
+);
+z-index: 2; /* Changed from 1 to 2 to be above video */
+border-top-right-radius: 40px;
+border-top-left-radius: 40px;
+}
+
+/* We Operate Section */
+.operate-wrapper {
+  background-color: #1a1a1a; /* Changed from #000 to a solid dark color */
+  position: relative;
+  margin-top: -55px;
+  z-index: 1;
+  border-top-right-radius: 40px;
+  border-top-left-radius: 40px;
+  min-height: 100vh;
+  overflow: hidden;
+}
+.operate-wrapper .video-player {
+position: absolute;
+top: 0;
+left: 0;
+width: 100%;
+height: 100%;
+object-fit: cover;
+border-top-right-radius: 40px;
+border-top-left-radius: 40px;
+z-index: 1;
+}
+.operate-wrapper:after {
+content: "";
+display: block;
+position: absolute;
+top: 0;
+left: 0;
+width: 100%;
+height: 100%;
+background: linear-gradient(
+270deg,
+rgba(5, 87, 151, 0) 0%,
+rgba(5, 87, 151, 0.9) 100%
+);
+z-index: 2; /* Changed from 1 to 2 to be above video */
+border-top-right-radius: 40px;
+border-top-left-radius: 40px;
+}
+
+/* We Run Section */
+.run-wrapper {
+  background-color: #1a1a1a; /* Changed from #000 to a solid dark color */
+  position: relative;
+  margin-top: -55px;
+  z-index: 1;
+  border-top-right-radius: 40px;
+  border-top-left-radius: 40px;
+  min-height: 100vh;
+  overflow: hidden;
+}
+.run-wrapper .video-player {
+position: absolute;
+top: 0;
+left: 0;
+width: 100%;
+height: 100%;
+object-fit: cover;
+border-top-right-radius: 40px;
+border-top-left-radius: 40px;
+z-index: 1;
+}
+.run-wrapper:after {
+content: "";
+display: block;
+position: absolute;
+top: 0;
+left: 0;
+width: 100%;
+height: 100%;
+background: linear-gradient(
+270deg,
+rgba(5, 87, 151, 0) 0%,
+rgba(0, 161, 224, 0.5) 100%
+);
+z-index: 2; /* Changed from 1 to 2 to be above video */
+border-top-right-radius: 40px;
+border-top-left-radius: 40px;
+}
+
+.common-wrapper {
+position: absolute;
+right: 0;
+left: 0;
+bottom: 0;
+top: 0;
+z-index: 5;
+padding: 83px 20px 0; /* Fixed padding */
+display: flex;
+flex-direction: column;
+justify-content: center; /* Re-enabled centering for proper alignment */
+min-height: 100vh;
+}
+.common-wrapper .common-title {
+font-size: 110px;
+line-height: 97px;
+font-weight: 800;
+margin-bottom: 25px;
+color: #fff;
+font-family: Archivo;
+text-align: center;
+}
+.common-wrapper .common-description {
+font-size: 20px;
+line-height: 26px;
+font-weight: 200;
+color: #fff;
+font-family: Archivo;
+text-align: center;
+width: 75%;
+margin: 0 auto 64px;
+max-width: 800px;
+}
+.common-wrapper .common-container {
+display: flex;
+flex-wrap: wrap;
+justify-content: center;
+gap: 40px;
+max-width: 1400px;
+margin: 0 auto;
+padding-bottom: 80px;
+}
+.common-wrapper .common-container .common-card {
+padding: 0;
+}
+.common-wrapper .common-container .common-card .card {
+padding: 37px 28px;
+width: 278px;
+min-height: 280px;
+background-color: #fff;
+border: 1px solid #fff;
+cursor: pointer;
+transition: background-color 0.5s, color 0.5s ease;
+border-radius: 8px;
+display: flex;
+flex-direction: column;
+}
+.common-wrapper .common-container .common-card .card .card-title {
+font-size: 18px;
+line-height: 20px;
+font-weight: 400;
+font-family: Archivo;
+color: #666;
+margin-bottom: 10px;
+}
+.common-wrapper .common-container .common-card .card .card-text {
+font-size: 18px;
+line-height: 24px;
+font-weight: 600;
+margin-bottom: 66px;
+font-family: Arimo;
+color: #333;
+flex-grow: 1;
+}
+.common-wrapper .common-container .common-card .card .card-btn {
+font-size: 16px;
+line-height: 15px;
+font-weight: 700;
+font-family: Archivo;
+display: inline-block;
+position: relative;
+cursor: pointer;
+text-decoration: none;
+color: #000;
+margin-top: auto;
+}
+.common-wrapper .common-container .common-card .card .card-btn:after {
+content: "";
+position: absolute;
+bottom: -2px;
+left: 0;
+width: 8.5ch;
+height: 1px;
+background-color: #000;
+transition: background-color 0.5s ease;
+}
+.common-wrapper .common-container .common-card .card:hover {
+background-color: #6e38c6;
+}
+.common-wrapper .common-container .common-card .card:hover * {
+color: #fff;
+}
+.common-wrapper .common-container .common-card .card:hover .card-btn:after {
+background-color: #fff;
+}
+
+/* Section Navigation - Fixed visibility and alignment */
+.section-nav {
+position: fixed;
+right: 30px;
+top: 50%;
+transform: translateY(-50%);
+z-index: 1000;
+display: none; /* Hidden by default */
+flex-direction: column;
+gap: 20px;
+}
+
+/* Show section nav only when in build, operate, or run sections */
+.section-nav.show {
+display: flex;
+}
+
+.section-nav-item {
+color: white;
+font-family: Archivo;
+font-size: 14px;
+font-weight: 600;
+text-decoration: none;
+padding: 10px 15px;
+background: rgba(0, 0, 0, 0.5); /* Improved visibility */
+border-radius: 20px;
+transition: all 0.3s ease;
+text-align: center;
+min-width: 100px;
+border: 2px solid rgba(255, 255, 255, 0.2); /* Added border for better visibility */
+}
+.section-nav-item:hover,
+.section-nav-item.active {
+background: rgba(110, 56, 198, 0.9); /* Improved opacity */
+color: white;
+border-color: rgba(110, 56, 198, 1);
+}
+
+/* Goals Section Styles */
+.goals-wrapper {
+background: #f8fafc;
+border-top-right-radius: 40px;
+border-top-left-radius: 40px;
+margin-top: -55px;
+padding: 80px 0;
+position: relative;
+z-index: 5;
+}
+.goals-section {
+max-width: 1400px;
+margin: 0 auto;
+padding: 0 20px;
+}
+.goals-heading {
+font-size: 3rem;
+font-weight: 600;
+color: #2e2e2e;
+margin-bottom: 20px;
+line-height: 1.2;
+}
+.goals-long-description {
+font-size: 1.125rem;
+line-height: 1.75;
+color: black;
+margin-bottom: 20px;
+}
+.goals-short-description {
+font-size: 1.5rem;
+line-height: 37px;
+color: #6e38c6;
+font-weight: 700;
+margin-bottom: 0;
+}
+
+/* Atomic Animation Styles */
+.atom {
+position: relative;
+width: 100%;
+height: 400px;
+display: flex;
+justify-content: center;
+align-items: center;
+padding: 200px 0;
+}
+.orbit {
+width: 49vmin;
+height: 49vmin;
+max-width: 350px;
+max-height: 350px;
+border-radius: 50%;
+border: 20px solid #055797;
+transform-style: preserve-3d;
+position: absolute;
+top: 0;
+left: 0;
+right: 0;
+bottom: 0;
+margin: auto;
+rotate: 270deg;
+}
+.orbit .electron {
+width: 4.9vmin;
+height: 4.9vmin;
+max-width: 35px;
+max-height: 35px;
+border-radius: 50%;
+background-color: #055797;
+border: 2px solid #055797;
+position: absolute;
+top: 0;
+left: 0;
+right: 0;
+bottom: 0;
+margin: auto;
+z-index: 4;
+}
+.orbit:first-child {
+transform: rotate(60deg) rotateY(70deg);
+}
+.orbit:first-child .electron1 {
+transform: rotate(320deg) translateX(24.5vmin) rotate(0deg);
+animation: circumferential-movement 7.8s linear infinite;
+}
+.orbit:first-child .electron2 {
+transform: rotate(-230deg) translateX(24.5vmin) rotate(-120deg);
+animation: circumferential-movement 7.5s linear infinite;
+}
+.orbit:first-child .electron3 {
+transform: rotate(-70deg) translateX(24.5vmin) rotate(-240deg);
+animation: circumferential-movement 7.5s linear infinite;
+}
+.orbit:nth-child(2) {
+transform: rotate(120deg) rotateY(70deg);
+}
+.orbit:nth-child(2) .electron1 {
+transform: rotate(320deg) translateX(24.5vmin) rotate(0deg);
+animation: circumferential-movement 7.8s linear infinite;
+}
+.orbit:nth-child(2) .electron2 {
+transform: rotate(-230deg) translateX(24.5vmin) rotate(-120deg);
+animation: circumferential-movement 7.5s linear infinite;
+}
+.orbit:nth-child(2) .electron3 {
+transform: rotate(-70deg) translateX(24.5vmin) rotate(-240deg);
+animation: circumferential-movement 7.5s linear infinite;
+}
+.orbit:nth-child(3) {
+transform: rotate(180deg) rotateY(70deg);
+}
+.orbit:nth-child(3) .electron1 {
+transform: rotate(320deg) translateX(24.5vmin) rotate(0deg);
+animation: circumferential-movement 7.8s linear infinite;
+}
+.orbit:nth-child(3) .electron2 {
+transform: rotate(-230deg) translateX(24.5vmin) rotate(-120deg);
+animation: circumferential-movement 7.5s linear infinite;
+}
+.orbit:nth-child(3) .electron3 {
+transform: rotate(-70deg) translateX(24.5vmin) rotate(-240deg);
+animation: circumferential-movement 7.5s linear infinite;
+}
+@keyframes circumferential-movement {
+0% {
+transform: rotate(0deg) translateX(24.5vmin) rotate(0deg);
+}
+100% {
+transform: rotate(360deg) translateX(24.5vmin) rotate(-360deg);
+}
+}
+
+/* Industry Cards Section */
+.card-wrapper {
+background: url("assets/industry-bg.svg") no-repeat left center / cover,
+rgba(255, 255, 255, 0.5);
+padding: 80px 0;
+position: relative;
+z-index: 4;
+}
+.cards-container {
+max-width: 1400px;
+margin: 0 auto;
+padding: 0 20px;
+}
+.cards-grid {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+gap: 20px;
+max-width: 1200px;
+margin: 0 auto;
+}
+.industry-card {
+background-color: #055797;
+border-radius: 12px;
+padding: 30px;
+position: relative;
+overflow: hidden;
+transition: all 0.3s ease;
+cursor: pointer;
+min-height: 200px;
+display: flex;
+flex-direction: column;
+justify-content: space-between;
+}
+.industry-card:hover {
+background-color: #6e38c6;
+transform: translateY(-5px);
+box-shadow: 0 10px 30px rgba(110, 56, 198, 0.3);
+}
+.card-content {
+display: flex;
+justify-content: space-between;
+align-items: flex-start;
+margin-bottom: 20px;
+}
+.card-left {
+flex: 1;
+}
+.card-number {
+font-size: 182px;
+font-weight: 400;
+color: white;
+line-height: 1;
+margin-bottom: 10px;
+}
+.card-title {
+font-size: 1.5rem;
+font-weight: 600;
+color: white;
+line-height: 1.3;
+margin-bottom: 20px;
+max-width: 200px;
+}
+
+
+.learn-more-btn {
+background-color: white;
+color: #055797;
+border: none;
+padding: 12px 24px;
+border-radius: 6px;
+font-weight: 600;
+font-size: 14px;
+cursor: pointer;
+transition: all 0.3s ease;
+}
+.learn-more-btn:hover {
+background-color: #f0f0f0;
+transform: translateY(-2px);
+}
+.industry-card:hover .learn-more-btn {
+color: #6e38c6;
+}
+.card-icon {
+width: 80px;
+height: 80px;
+opacity: 0.8;
+transition: opacity 0.3s ease;
+}
+.industry-card:hover .card-icon {
+opacity: 1;
+}
+
+/* Responsive Design */
+@media only screen and (max-width: 1200px) {
+.goals-heading {
+font-family: "Archivo";
+font-size: 3rem;
+line-height: 16px;
+}
+.atom {
+height: 300px;
+padding: 150px 0;
+}
+.orbit {
+width: 40vmin;
+height: 40vmin;
+max-width: 280px;
+max-height: 280px;
+border-width: 15px;
+}
+.orbit .electron {
+width: 4vmin;
+height: 4vmin;
+max-width: 28px;
+max-height: 28px;
+}
+@keyframes circumferential-movement {
+0% {
+transform: rotate(0deg) translateX(20vmin) rotate(0deg);
+}
+100% {
+transform: rotate(360deg) translateX(20vmin) rotate(-360deg);
+}
+}
+.section-nav {
+display: none !important; /* Hide on smaller screens */
+}
+}
+@media only screen and (max-width: 768px) {
+.goals-wrapper {
+padding: 60px 0;
+margin-top: -30px;
+}
+.goals-heading {
+font-size: 1.75rem;
+text-align: center;
+}
+.goals-long-description,
+.goals-short-description {
+font-size: 1rem;
+text-align: center;
+}
+.atom {
+height: 250px;
+padding: 100px 0;
+}
+.orbit {
+width: 35vmin;
+height: 35vmin;
+max-width: 220px;
+max-height: 220px;
+border-width: 12px;
+}
+.orbit .electron {
+width: 3.5vmin;
+height: 3.5vmin;
+max-width: 24px;
+max-height: 24px;
+}
+@keyframes circumferential-movement {
+0% {
+transform: rotate(0deg) translateX(17.5vmin) rotate(0deg);
+}
+100% {
+transform: rotate(360deg) translateX(17.5vmin) rotate(-360deg);
+}
+}
+.common-wrapper .common-title {
+font-size: 60px;
+line-height: 50px;
+}
+.common-wrapper .common-description {
+font-size: 16px;
+line-height: 22px;
+width: 90%;
+}
+.common-wrapper .common-container {
+flex-direction: column;
+align-items: center;
+gap: 20px;
+padding-bottom: 60px;
+}
+.common-wrapper .common-container .common-card .card {
+width: 100%;
+max-width: 300px;
+}
+}
+
+/* About Us Section Styles */
+.aboutus-wrapper {
+  padding-top: 109px;
+  background: url('assets/about-us-bg.png') no-repeat top;
+  background-size: cover;
+  width: 100%;
+  border-top-right-radius: 40px;
+  border-top-left-radius: 40px;
+  margin-top: -35px;
+  position: relative;
+  z-index: 1;
+}
+
+.aboutus-wrapper .about-heading {
+  font-size: 48px;
+  font-weight: 600;
+  line-height: 60px;
+  color: #2e2e2e;
+  font-family: Archivo;
+  margin-bottom: 29px;
+  text-align: start;
+}
+
+.aboutus-wrapper .container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.aboutus-wrapper .card-about-wrapper {
+  padding-bottom: 100px;
+}
+
+.aboutus-wrapper .card-about-wrapper .row {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0 -10px;
+}
+
+.aboutus-wrapper .card-about-wrapper .col-5 {
+  flex: 0 0 41.666667%;
+  max-width: 41.666667%;
+  padding: 0 10px;
+}
+
+.aboutus-wrapper .card-about-wrapper .col-7 {
+  flex: 0 0 58.333333%;
+  max-width: 58.333333%;
+  padding: 0 10px;
+}
+
+.aboutus-wrapper .card-about-wrapper .col-6 {
+  flex: 0 0 50%;
+  max-width: 50%;
+  padding: 0 10px;
+  margin-bottom: 20px;
+}
+
+.aboutus-wrapper .card-about-wrapper .card {
+  background-color: #fff;
+  position: relative;
+  cursor: pointer;
+  height: 536px;
+  border-radius: 10px;
+  border: 1px solid #055797;
+  transition: background-color 0.7s ease;
+  overflow: hidden;
+}
+
+.aboutus-wrapper .card-about-wrapper .card .card-body {
+  position: absolute;
+  bottom: 41px;
+  left: 36px;
+}
+
+.aboutus-wrapper .card-about-wrapper .card .card-body .card-title-about {
+  font-size: 116px;
+  line-height: 60px;
+  font-weight: 800;
+  color: #055797;
+  font-family: Archivo;
+}
+
+
+.aboutus-wrapper .card-about-wrapper .card .card-body .card-sub-title {
+  margin-top: 25px;
+  font-weight: 600;
+  font-size: 24px;
+  line-height: 26.11px;
+  color: #000;
+  font-family: Archivo;
+}
+
+.aboutus-wrapper .card-about-wrapper .card .card-img img {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: auto;
+  height: auto;
+}
+
+.aboutus-wrapper .card-about-wrapper .card .card-img-2 img {
+  position: absolute;
+  top: 0;
+  right:0;
+  /* left: 30px; */
+  width: auto;
+  height: auto;
+}
+
+.aboutus-wrapper .card-about-wrapper .card:hover {
+  background-color: #055797;
+  border-radius: 10px;
+  transition: background-color 0.7s ease;
+}
+
+.aboutus-wrapper .card-about-wrapper .card:hover .card-sub-title,
+.aboutus-wrapper .card-about-wrapper .card:hover .card-title-about {
+  color: #fff;
+}
+
+.aboutus-wrapper .card-about-wrapper .card:hover .card-title-about {
+  font-weight: 800;
+}
+
+
+.aboutus-wrapper .card-about-wrapper .card-small-group .card {
+  background-color: #fff;
+  position: relative;
+  cursor: pointer;
+  height: 242px;
+  z-index: 1;
+  border-radius: 10px;
+  border: 1px solid #055797;
+}
+
+.aboutus-wrapper .card-about-wrapper .card-small-group .card .card-body {
+  position: absolute;
+  bottom: 41px;
+  left: 5%;
+}
+
+.aboutus-wrapper .card-about-wrapper .card-small-group .card .card-body .card-title-about {
+  font-size: 80px;
+  font-weight: 700;
+  line-height: 60px;
+  color: #055797;
+  margin-bottom: 15px;
+  font-family: Archivo;
+}
+
+.aboutus-wrapper .card-about-wrapper .card-small-group .card .card-body .card-sub-title {
+  font-weight: 600;
+  font-size: 24px;
+  line-height: 26.11px;
+  color: #000;
+  font-family: Archivo;
+}
+
+.aboutus-wrapper .card-about-wrapper .card-small-group .card:hover {
+  background-color: #055797;
+  border-radius: 10px;
+  transition: background-color 0.7s ease;
+}
+
+.aboutus-wrapper .card-about-wrapper .card-small-group .card:hover .card-sub-title,
+.aboutus-wrapper .card-about-wrapper .card-small-group .card:hover .card-title-about {
+  color: #fff;
+  font-weight: 600;
+}
+
+.aboutus-wrapper .card-about-wrapper .card-small-group .card:hover .card-title-about {
+  font-weight: 700;
+}
+
+/* Responsive Design for About Us */
+@media only screen and (max-width: 1200px) {
+  .aboutus-wrapper .card-about-wrapper .col-5,
+  .aboutus-wrapper .card-about-wrapper .col-7 {
+    flex: 0 0 100%;
+    max-width: 100%;
+    margin-bottom: 20px;
+  }
+  
+  .aboutus-wrapper .card-about-wrapper .card {
+    height: 400px;
+  }
+  
+  .aboutus-wrapper .card-about-wrapper .card-small-group .card {
+    height: 400px;
+  }
+}
+
+@media only screen and (max-width: 768px) {
+  .aboutus-wrapper .about-heading {
+    font-size: 36px;
+    line-height: 45px;
+  }
+  
+  .aboutus-wrapper .card-about-wrapper .col-6 {
+    flex: 0 0 100%;
+    max-width: 100%;
+  }
+  
+  .aboutus-wrapper .card-about-wrapper .card .card-body .card-title-about {
+    font-size: 80px;
+    line-height: 50px;
+  }
+  
+  .aboutus-wrapper .card-about-wrapper .card .card-body .card-sub-title {
+    font-size: 20px;
+    line-height: 22px;
+  }
+  
+  .aboutus-wrapper .card-about-wrapper .card-small-group .card .card-body .card-title-about {
+    font-size: 60px;
+    line-height: 50px;
+  }
+  
+  .aboutus-wrapper .card-about-wrapper .card-small-group .card .card-body .card-sub-title {
+    font-size: 18px;
+    line-height: 20px;
+  }
+}
+
+/* contact section */
+.contact {
+        background: url("assets/contact-bg.png");
+        width: 100%;
+        min-height: 100vh;
+        padding: 80px 0 100px;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .contact::before {
+        content: "";
+        position: absolute;
+        left: -50px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 600px;
+        height: 800px;
+        background: url("assets/tree-contact.webp") no-repeat center;
+        background-size: contain;
+        z-index: 1;
+      }
+
+      .contact::after {
+        content: "";
+        position: absolute;
+        right: -10px;
+        bottom: 20%;
+        width: 250px;
+        height: 350px;
+        background: url("assets/tree2-contact.png") no-repeat center;
+        background-size: contain;
+        z-index: 1;
+      }
+
+      .contact-us-wrapper {
+        position: relative;
+        z-index: 2;
+      }
+
+      .contact-main-heading {
+        font-weight: 400;
+        font-size: 48px;
+        line-height: 60px;
+        font-family: "Archivo", sans-serif;
+        margin-bottom: 15px;
+        color: #333;
+      }
+
+      .contact-description {
+        font-weight: 400;
+        font-size: 18px;
+        line-height: 23px;
+        margin-bottom: 34px;
+        font-family: "Arimo", sans-serif;
+        color: #555;
+      }
+
+      .form-group {
+        margin-bottom: 30px;
+      }
+
+      .form-group input,
+      .form-group select,
+      .form-group textarea {
+        box-shadow: none !important;
+        border: 1px solid #bababa !important;
+        outline: none !important;
+        padding: 14px 0 14px 30px;
+        font-family: "Arimo", sans-serif;
+        border-radius: 4px;
+        width: 100%;
+        background-color: rgba(255, 255, 255, 0.9);
+      }
+
+      .form-group input:focus,
+      .form-group select:focus,
+      .form-group textarea:focus {
+        border-color: #055797 !important;
+        box-shadow: 0 0 0 0.2rem rgba(5, 87, 151, 0.25) !important;
+      }
+
+      .form-group textarea {
+        max-height: 200px;
+        min-height: 120px;
+        resize: vertical;
+      }
+
+      .form-group input::placeholder,
+      .form-group textarea::placeholder {
+        color: #888;
+      }
+/* contact button */
+      .submit-btn {
+        position: relative;
+        padding: 14.5px 52.5px;
+        font-size: 16px;
+        border-radius: 3px;
+        font-weight: 700;
+        color: black;
+        background-color: white;
+        border: none;
+        cursor: pointer;
+        overflow: hidden;
+        z-index: 1;
+        transition: color 0.3s ease;
+        border: 1px solid #d1d1d1;
+      }
+      .submit-btn::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        height: 100%;
+        width: 0;
+        background-color: #055797;
+        z-index: -1;
+        transition: width 0.4s ease;
+      }
+      .submit-btn:hover::before {
+        width: 100%;
+      }
+      .submit-btn:hover {
+        color: white;
+      }
+
+      .recaptcha-container {
+        display: flex;
+        align-items: center;
+        margin: 20px 0;
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 15px;
+      }
+
+      .row {
+        display: flex;
+        flex-wrap: wrap;
+        margin: 0 -15px;
+      }
+
+      .col,
+      .col-12,
+      .col-md-6,
+      .col-xxl-10 {
+        padding: 0 15px;
+      }
+
+      .col-12 {
+        flex: 0 0 100%;
+      }
+
+      .col-md-6 {
+        flex: 0 0 50%;
+      }
+
+      .col-xxl-10 {
+        flex: 0 0 83.333333%;
+      }
+
+      .ms-auto {
+        margin-left: auto;
+      }
+
+      .mb-2 {
+        margin-bottom: 0.5rem;
+      }
+
+      .mb-3 {
+        margin-bottom: 1rem;
+      }
+
+      .g-0 > * {
+        padding: 0;
+      }
+
+      @media (max-width: 768px) {
+        .contact-main-heading {
+          font-size: 36px;
+          line-height: 45px;
+        }
+
+        .col-md-6 {
+          flex: 0 0 100%;
+          margin-bottom: 15px;
+        }
+
+        .contact::before,
+        .contact::after {
+          display: none;
+        }
+      }
+</style>
+<body>
+<!-- Header -->
+<header class="header">
+<nav class="nav-container">
+<div class="logo">
+<img src="assets/logo.png" alt="Blue5Green Logo" />
+</div>
+<ul class="nav-menu">
+<li class="nav-item">
+<a href="#" class="nav-link">About Us</a>
+</li>
+<li class="nav-item">
+<a href="#" class="nav-link">
+Services
+<svg
+class="dropdown-arrow"
+fill="currentColor"
+viewBox="0 0 20 20"
+>
+<path
+fill-rule="evenodd"
+d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"
+clip-rule="evenodd"
+></path>
+</svg>
+</a>
+<div class="mega-menu">
+<div class="mega-menu-left">
+<a href="#" class="mega-menu-item">Salesforce Products</a>
+<a href="#" class="mega-menu-item">AI</a>
+<a href="#" class="mega-menu-item">Salesforce Industry Clouds</a>
+<a href="#" class="mega-menu-item">DevOps</a>
+<a href="#" class="mega-menu-item">Data</a>
+<a href="#" class="mega-menu-item">Testing</a>
+<a href="#" class="mega-menu-item">Back Up</a>
+<a href="#" class="mega-menu-item">nCino to FSC Migration</a>
+<a href="#" class="mega-menu-item">All Services</a>
+<div class="btn-area">
+<button class="btn-service">All services</button>
+</div>
+</div>
+<div class="mega-menu-right">
+<a href="#" class="mega-menu-item">AgentForce</a>
+<a href="#" class="mega-menu-item">Data Cloud</a>
+<a href="#" class="mega-menu-item">Einstein AI</a>
+<a href="#" class="mega-menu-item">Sales Cloud</a>
+<a href="#" class="mega-menu-item">Service Cloud</a>
+<a href="#" class="mega-menu-item">Marketing Cloud</a>
+<a href="#" class="mega-menu-item">Tableau / CRMA</a>
+<a href="#" class="mega-menu-item">Mulesoft</a>
+<a href="#" class="mega-menu-item">Slack</a>
+<a href="#" class="mega-menu-item">Experience Cloud</a>
+<a href="#" class="mega-menu-item">CPQ</a>
+<a href="#" class="mega-menu-item">CLM</a>
+<a href="#" class="mega-menu-item">Non-Profit Cloud</a>
+</div>
+</div>
+</li>
+<li class="nav-item">
+<a href="#" class="nav-link">Accelerators/Quick-Starts</a>
+</li>
+<li class="nav-item">
+<a href="#" class="nav-link">
+Industries
+<svg
+class="dropdown-arrow"
+fill="currentColor"
+viewBox="0 0 20 20"
+>
+<path
+fill-rule="evenodd"
+d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"
+clip-rule="evenodd"
+></path>
+</svg>
+</a>
+<div class="mega-menu">
+<div class="mega-menu-left">
+<a href="#" class="mega-menu-item">Financial Services</a>
+<a href="#" class="mega-menu-item">Healthcare</a>
+<a href="#" class="mega-menu-item">Public Sector</a>
+<a href="#" class="mega-menu-item">Travel, Transportation, & Hospitality</a>
+<a href="#" class="mega-menu-item">Manufacturing</a>
+<a href="#" class="mega-menu-item">Energy & utilities</a>
+<div class="btn-area">
+<button class="btn-service">All Industries</button>
+</div>
+</div>
+<div class="mega-menu-right">
+<a href="#" class="mega-menu-item">Retail Banking & Credit Unions</a>
+<a href="#" class="mega-menu-item">Corporate Investment Banking</a>
+<a href="#" class="mega-menu-item">Commercial Banking</a>
+<a href="#" class="mega-menu-item">Wealth Management</a>
+<a href="#" class="mega-menu-item">Capital Markets</a>
+<a href="#" class="mega-menu-item">Insurance</a>
+<a href="#" class="mega-menu-item">Asset Management</a>
+</div>
+</div>
+</li>
+<li class="nav-item">
+<a href="#" class="nav-link">Resources</a>
+</li>
+<li class="nav-item">
+<a href="#" class="nav-link">Partners</a>
+</li>
+<li class="nav-item">
+<a href="#" class="nav-link">Careers</a>
+</li>
+</ul>
+<button class="contact-button">Contact Us</button>
+</nav>
+</header>
+
+<!-- Section Navigation -->
+<div class="section-nav" id="sectionNav">
+<a href="#build" class="section-nav-item">We Build</a>
+<a href="#operate" class="section-nav-item">We Operate</a>
+<a href="#run" class="section-nav-item">We Run</a>
+
+</div>
+
+<!-- Main Section -->
+<main class="main-section">
+<div class="carousel-container">
+<!-- Slide 1 -->
+<div class="carousel-slide active">
+<div class="video-background">
+<video autoplay muted loop>
+<source
+src="https://cms.blue5green.com/uploads/Adobe_Stock_340445338_a85890fbc3.mp4"
+type="video/mp4"
+/>
+</video>
+</div>
+<div class="video-overlay"></div>
+<div class="main-content">
+<div class="content-left">
+<img src="assets/main1.png" alt="Main Image" class="main-image" />
+</div>
+<div class="content-right">
+<h1 class="main-title">
+Transforming Industries<br />
+With AI-Driven<br />
+<span>Salesforce</span> Solutions
+</h1>
+<p class="main-subtitle">
+Building strong partnerships to deliver solutions that enhance
+operational efficiency and drive measurable results
+</p>
+<button class="get-started-btn">Get Started</button>
+</div>
+</div>
+</div>
+
+<!-- Slide 2 -->
+<div class="carousel-slide">
+<div class="video-background">
+<video muted loop>
+<source
+src="https://cms.blue5green.com/uploads/Adobe_Stock_1045894082_0bef5a81a9.mp4"
+type="video/mp4"
+/>
+</video>
+</div>
+<div class="video-overlay"></div>
+<div class="main-content">
+<div class="content-left">
+<img
+src="assets/global.webp"
+alt="Global Image"
+class="main-image"
+/>
+</div>
+<div class="content-right">
+<h1 class="main-title">Global Delivery Capabilities</h1>
+<p class="main-subtitle">
+Delivering excellence anywhere in the world with our scalable,
+flexible global delivery model. Our teams combine local insight
+with international expertise to accelerate your Salesforce
+success.
+</p>
+<button class="get-started-btn">Learn More</button>
+</div>
+</div>
+</div>
+
+<!-- Slide 3 -->
+<div class="carousel-slide">
+<div class="video-background">
+<video muted loop>
+<source
+src="https://cms.blue5green.com/uploads/Adobe_Stock_1166441182_3ba4bee033.mp4"
+type="video/mp4"
+/>
+</video>
+</div>
+<div class="video-overlay"></div>
+<div class="main-content">
+<div class="content-left">
+<img
+src="assets/global.webp"
+alt="Global Image"
+class="main-image"
+/>
+</div>
+<div class="content-right">
+<h1 class="main-title">
+Our Corporate Investment Banking Accelerator
+</h1>
+<p class="main-subtitle">
+Our CIB Accelerator is built on top of Financial Services Cloud,
+and streamlines Deal Origination, Distribution, Portfolio
+Monitoring, and Risk Management
+</p>
+<button class="get-started-btn">Learn More</button>
+</div>
+</div>
+</div>
+
+<!-- Slide 4 -->
+<div class="carousel-slide">
+<div class="video-background">
+<video muted loop>
+<source
+src="https://cms.blue5green.com/uploads/Adobe_Stock_1233343016_b608567575.mp4"
+type="video/mp4"
+/>
+</video>
+</div>
+<div class="video-overlay"></div>
+<div class="main-content">
+<div class="content-left">
+<img
+src="assets/agent.png"
+alt="Agent Image"
+class="main-image"
+/>
+</div>
+<div class="content-right">
+<h1 class="main-title">AgentForce & Data Cloud</h1>
+<p class="main-subtitle">
+Leverage Blue5Green experts to unlock the full potential of your
+customer data with Agentforce and Salesforce Data Cloud.
+Seamlessly connect, harmonize, and activate real-time insights
+to power smarter decisions and unforgettable experiences.
+</p>
+<button class="get-started-btn">Learn More</button>
+</div>
+</div>
+</div>
+
+<!-- Slide 5 -->
+<div class="carousel-slide">
+<div class="video-background">
+<video muted loop>
+<source
+src="https://cms.blue5green.com/uploads/Adobe_Stock_667246481_6ab383d478.mp4"
+type="video/mp4"
+/>
+</video>
+</div>
+<div class="video-overlay"></div>
+<div class="main-content">
+<div class="content-left">
+<img
+src="assets/Financial_Services_Cloud.webp"
+alt="Financial Services Cloud Image"
+class="main-image"
+/>
+</div>
+<div class="content-right">
+<h1 class="main-title">nCino to FSC</h1>
+<p class="main-subtitle">
+Our nCino to FSC migration services are built with a deep
+understanding of the Salesforce Ecosystem and First-Hand Banking
+Industry Expertise.
+</p>
+<button class="get-started-btn">Learn More</button>
+</div>
+</div>
+</div>
+</div>
+
+<!-- Navigation Controls -->
+<div class="nav-controls">
+<button class="nav-btn" id="prevBtn">
+<svg width="35" height="38" fill="currentColor" viewBox="0 0 20 20">
+<path
+fill-rule="evenodd"
+d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z"
+clip-rule="evenodd"
+></path>
+</svg>
+</button>
+<button class="nav-btn" id="nextBtn">
+<svg width="35" height="38" fill="currentColor" viewBox="0 0 20 20">
+<path
+fill-rule="evenodd"
+d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z"
+clip-rule="evenodd"
+></path>
+</svg>
+</button>
+</div>
+
+<!-- Pagination Dots -->
+<div class="pagination-dots">
+<div class="dot active" data-slide="0"></div>
+<div class="dot" data-slide="1"></div>
+<div class="dot" data-slide="2"></div>
+<div class="dot" data-slide="3"></div>
+<div class="dot" data-slide="4"></div>
+</div>
+</main>
+
+<!-- Goals Section -->
+<section class="goals-wrapper position-relative">
+<div class="goals-section">
+<div class="container px-sm-auto px-3">
+<div class="row g-0">
+<div class="col-xl-5 col-12 position-relative align-self-center">
+<div class="atom">
+<div class="orbit">
+<span class="electron electron1"></span>
+</div>
+<div class="orbit">
+<span class="electron electron2"></span>
+</div>
+<div class="orbit">
+<span class="electron electron3"></span>
+</div>
+</div>
+</div>
+<div class="col-xl-7 col-12">
+<div class="goals-heading">We are Industry Experts</div>
+<div class="goals-long-description">
+We are industry experts offering innovative solutions in
+Salesforce, Data Management, AI, Integration, and Automation. By
+leveraging deep insights and cutting-edge technologies, we
+empower businesses to unlock their full potential, streamline
+operations, and achieve increased revenue, improved customer
+satisfaction, and enhanced operational efficiency.Our goal is to
+help businesses stay ahead in a rapidly evolving market.
+</div>
+<div class="goals-short-description">
+Our goal is to help businesses stay ahead in a rapidly evolving
+market.
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Industry Cards Section -->
+<section class="card-wrapper" id="industry">
+<div class="cards-container">
+<div class="cards-grid">
+<!-- Card 1: Financial Services -->
+<div class="industry-card">
+<div class="card-content">
+<div class="card-left">
+<div class="card-number">1</div>
+<div class="card-title">Financial Services</div>
+</div>
+<img
+src="assets/financial.webp"
+alt="Financial Services"
+class="card-icon"
+/>
+</div>
+<button class="learn-more-btn">
+<span>Learn More</span>
+</button>
+</div>
+
+<!-- Card 2: Healthcare -->
+<div class="industry-card">
+<div class="card-content">
+<div class="card-left">
+<div class="card-number">2</div>
+<div class="card-title">Healthcare</div>
+</div>
+<img
+src="assets/Healthcare.webp"
+alt="Healthcare"
+class="card-icon"
+/>
+</div>
+<button class="learn-more-btn">
+<span>Learn More</span>
+</button>
+</div>
+
+<!-- Card 3: Public Sector -->
+<div class="industry-card">
+<div class="card-content">
+<div class="card-left">
+<div class="card-number">3</div>
+<div class="card-title">Public Sector</div>
+</div>
+<img
+src="assets/public.webp"
+alt="Public Sector"
+class="card-icon"
+/>
+</div>
+<button class="learn-more-btn">
+<span>Learn More</span>
+</button>
+</div>
+
+<!-- Card 4: Travel, Transportation, & Hospitality -->
+<div class="industry-card">
+<div class="card-content">
+<div class="card-left">
+<div class="card-number">4</div>
+<div class="card-title">
+Travel, Transportation, & Hospitality
+</div>
+</div>
+<img
+src="assets/Travel.webp"
+alt="Travel, Transportation, & Hospitality"
+class="card-icon"
+/>
+</div>
+<button class="learn-more-btn">
+<span>Learn More</span>
+</button>
+</div>
+
+<!-- Card 5: Manufacturing -->
+<div class="industry-card">
+<div class="card-content">
+<div class="card-left">
+<div class="card-number">5</div>
+<div class="card-title">Manufacturing</div>
+</div>
+<img
+src="assets/Manufacturing.webp"
+alt="Manufacturing"
+class="card-icon"
+/>
+</div>
+<button class="learn-more-btn">
+<span>Learn More</span>
+</button>
+</div>
+
+<!-- Card 6: Energy & Utilities -->
+<div class="industry-card">
+<div class="card-content">
+<div class="card-left">
+<div class="card-number">6</div>
+<div class="card-title">Energy & Utilities</div>
+</div>
+<img
+src="assets/Energy.webp"
+alt="Energy & Utilities"
+class="card-icon"
+/>
+</div>
+<button class="learn-more-btn">
+<span>Learn More</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+
+<!-- We Build Section -->
+<section class="build-wrapper" id="build">
+<video class="video-player" muted loop autoplay playsinline id="myVideo">
+<source
+src="https://cms.blue5green.com/uploads/futuristic_grid_perspective_design_over_and_under_2024_12_17_19_42_06_utc_d56ebcb789.mp4"
+type="video/mp4"
+/>
+Your browser does not support the video tag.
+</video>
+<div class="common-wrapper">
+<div class="common-content">
+<div class="common-title">We Build</div>
+<div class="common-description">
+We collaborate with you to design and develop tailored Salesforce
+solutions that align with your unique industry needs. Our team
+ensures a smooth build process through rigorous development,
+testing, and automated delivery, so you get a quality product ready
+for success.
+</div>
+<div class="common-container">
+<div class="common-card">
+<div class="card">
+<h5 class="card-title">Case Study</h5>
+<p class="card-text">Modernizing CIB Lending</p>
+<div class="card-btn">Read More</div>
+</div>
+</div>
+<div class="common-card">
+<div class="card">
+<h5 class="card-title">Case Study</h5>
+<p class="card-text">
+Secure and Scalable Data Management in Healthcare
+</p>
+<div class="card-btn">Read More</div>
+</div>
+</div>
+<div class="common-card">
+<div class="card">
+<h5 class="card-title">Blog</h5>
+<p class="card-text">Salesforce Business Rules Engine</p>
+<div class="card-btn">Read More</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- We Operate Section -->
+<section class="operate-wrapper" id="operate">
+<video
+class="video-player"
+muted
+loop
+autoplay
+playsinline
+id="operateVideo"
+>
+<source
+src="https://cms.blue5green.com/uploads/Adobe_Stock_900330910_1_d1ee7de55f.mp4"
+type="video/mp4"
+/>
+Your browser does not support the video tag.
+</video>
+<div class="common-wrapper">
+<div class="common-content">
+<div class="common-title">We Operate</div>
+<div class="common-description">
+We deploy your solution, ensure efficient performance, and adapt it
+to evolving business needs. Our team handles enhancements,
+integrations, and upgrades to keep your Salesforce investment
+delivering optimal ROI.
+</div>
+<div class="common-container">
+<div class="common-card">
+<div class="card">
+<h5 class="card-title">Case Study</h5>
+<p class="card-text">
+Scaling HIPAA-Compliant Document Generation for a Leading
+Healthcare PBM
+</p>
+<div class="card-btn">Read More</div>
+</div>
+</div>
+<div class="common-card">
+<div class="card">
+<h5 class="card-title">Case Study</h5>
+<p class="card-text">
+Streamlining Onboarding and Compliance for a Global Real
+Estate Investment Leader
+</p>
+<div class="card-btn">Read More</div>
+</div>
+</div>
+<div class="common-card">
+<div class="card">
+<h5 class="card-title">Blog</h5>
+<p class="card-text">
+Hyperforce: The Strategic Salesforce Tool for Data Regulation
+& Compliance
+</p>
+<div class="card-btn">Read More</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- We Run Section -->
+<section class="run-wrapper" id="run">
+<video class="video-player" muted loop autoplay playsinline id="runVideo">
+<source
+src="https://cms.blue5green.com/uploads/Adobe_Stock_209351460_b700e1f892.mp4"
+type="video/mp4"
+/>
+Your browser does not support the video tag.
+</video>
+<div class="common-wrapper">
+<div class="common-content">
+<div class="common-title">We Run</div>
+<div class="common-description">
+We provide ongoing support, proactive maintenance, user assistance,
+and change management to keep your solution optimized. Our focus is
+on minimizing disruption and ensuring smooth adoption of updates, so
+your Salesforce solution continues to deliver maximum value.
+</div>
+<div class="common-container run">
+<div class="common-card">
+<div class="card">
+<h5 class="card-title">Case Study</h5>
+<p class="card-text">
+Transforming Financial Services Operations with a Unified CRM
+Solution
+</p>
+<div class="card-btn">Read More</div>
+</div>
+</div>
+<div class="common-card">
+<div class="card">
+<h5 class="card-title">Case Study</h5>
+<p class="card-text">Transforming Legal Education Engagement</p>
+<div class="card-btn">Read More</div>
+</div>
+</div>
+<div class="common-card">
+<div class="card">
+<h5 class="card-title">Blog</h5>
+<p class="card-text">
+Unify Customer Data with Salesforce Data Cloud
+</p>
+<div class="card-btn">Read More</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- About Us Section -->
+<section class="aboutus-wrapper" id="about">
+  <div class="container">
+    <h1 class="about-heading">About us</h1>
+    <div class="card-about-wrapper">
+      <div class="row">
+        <div class="col-5">
+          <div class="card">
+            <div class="card-body">
+              <div class="card-title-about">98%</div>
+              <div class="card-sub-title">Repeat-Business</div>
+            </div>
+            <div class="card-img">
+              <img alt="Repeat Business" loading="lazy" width="320" height="320" 
+                   src="assets/icon1.png">
+            </div>
+          </div>
+        </div>
+        <div class="col-7">
+          <div class="row">
+            <div class="col-6">
+              <div class="card-small-group">
+                <div class="card">
+                  <div class="card-body">
+                    <div class="card-title-about">6</div>
+                    <div class="card-sub-title">Global Locations</div>
+                  </div>
+                  <div class="card-img">
+                    <img alt="Global Locations" loading="lazy" width="225" height="180" 
+                         src="assets/icon2.png">
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="col-6">
+              <div class="card-small-group">
+                <div class="card">
+                  <div class="card-body">
+                    <div class="card-title-about">150+</div>
+                    <div class="card-sub-title">Colleagues Worldwide</div>
+                  </div>
+                  <div class="card-img">
+                    <img alt="Colleagues Worldwide" loading="lazy" width="100" height="140" 
+                         src="assets/icon3.svg">
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="col-6">
+              <div class="card-small-group">
+                <div class="card">
+                  <div class="card-body">
+                    <div class="card-title-about">5-Star</div>
+                    <div class="card-sub-title">AppExchange Rating</div>
+                  </div>
+                  <div class="card-img-2">
+                    <img alt="5-Star Rating" loading="lazy" width="123" height="53" 
+                         src="assets/icon4.png">
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="col-6">
+              <div class="card-small-group">
+                <div class="card">
+                  <div class="card-body">
+                    <div class="card-title-about">100%</div>
+                    <div class="card-sub-title">Salesforce Certified Team</div>
+                  </div>
+                  <div class="card-img">
+                    <img alt="Colleagues Worldwide" loading="lazy" width="100" height="140" 
+                         src="assets/icon5.png">
+                  </div>
+                   
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- contact section -->
+<div class="contact">
+      <div class="contact-us-wrapper">
+        <div class="container">
+          <div class="row g-0 position-relative">
+            <div class="col-xxl-10 col-12 ms-auto">
+              <h1 class="contact-main-heading">Connect with us</h1>
+              <p class="contact-description">
+                Ready to elevate your business?<br />
+                Contact us today to discuss how we can help you achieve your
+                goals!
+              </p>
+              <div class="row g-0">
+                <div class="col">
+                  <form>
+                    <div class="row mb-2">
+                      <div class="col-md-6 col-12 mb-2 mb-md-auto">
+                        <div class="form-group mb-0">
+                          <input
+                            type="text"
+                            class="form-control mb-0"
+                            placeholder="First Name*"
+                            name="first_name"
+                            value=""
+                            required
+                          />
+                        </div>
+                      </div>
+                      <div class="col-md-6 col-12">
+                        <div class="form-group mb-0">
+                          <input
+                            type="text"
+                            class="form-control mb-0"
+                            placeholder="Last Name*"
+                            name="last_name"
+                            value=""
+                            required
+                          />
+                        </div>
+                      </div>
+                    </div>
+                    <div class="row mb-2">
+                      <div class="col-md-12 col-12 mb-2 mb-md-auto mb-2">
+                        <div class="form-group mb-0">
+                      <input
+                        type="email"
+                        class="form-control mb-0"
+                        placeholder="Email Address*"
+                        name="email"
+                        value=""
+                        required
+                      />
+                    </div>
+                    </div>
+                  </div>
+                    
+                    <div class="row mb-2">
+                      <div class="col-md-6 col-12 mb-2 mb-md-auto">
+                        <div class="form-group mb-0">
+                          <input
+                            type="text"
+                            class="form-control mb-0"
+                            placeholder="Phone Number"
+                            name="phone_number"
+                            value=""
+                          />
+                        </div>
+                      </div>
+                      <div class="col-md-6 col-12 mb-2 mb-md-auto">
+                        <div class="form-group mb-0">
+                          <input
+                            type="text"
+                            class="form-control mb-0"
+                            placeholder="Company"
+                            name="company_name"
+                            value=""
+                          />
+                        </div>
+                      </div>
+                    </div>
+                    <div class="row mb-2">
+                      <div class="col-md-12 col-12 mb-2 mb-md-auto mb-2">
+                        <div class="form-group mb-0">
+                          <select class="form-select mb-0" name="reason">
+                            <option value="" hidden selected>
+                              Reason For Contact
+                            </option>
+                            <option value="Service">Service</option>
+                            <option value="Partnership">Partnership</option>
+                            <option value="General">General</option>
+                          </select>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="form-group mb-2">
+                      <textarea
+                        class="form-control"
+                        name="message"
+                        placeholder="Message"
+                        rows="7"
+                      ></textarea>
+                    </div>
+                    <div class="row g-0">
+                      <div class="col-md-6 col-12">
+                        <div class="recaptcha-container my-md-0 my-3">
+                          <div
+                            class="g-recaptcha"
+                            data-sitekey="your-site-key"
+                          ></div>
+                        </div>
+                      </div>
+                      <div class="col-md-6 col-12 text-start me-sm-auto p-0">
+                        <button class="submit-btn" type="submit">
+                          Submit
+                        </button>
+                      </div>
+                    </div>
+                  </form>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+<script>
+let currentSlide = 0;
+const totalSlides = 5;
+const slides = document.querySelectorAll(".carousel-slide");
+const dots = document.querySelectorAll(".dot");
+const prevBtn = document.getElementById("prevBtn");
+const nextBtn = document.getElementById("nextBtn");
+let autoSlideInterval;
+let isTransitioning = false;
+
+function updateSlide(index, direction = "next") {
+  if (isTransitioning) return;
+  isTransitioning = true;
+
+  // Remove all classes from slides
+  slides.forEach((slide) => {
+    slide.classList.remove("active", "prev", "next");
+  });
+
+  // Remove active class from dots
+  dots.forEach((dot) => dot.classList.remove("active"));
+
+  // Set current slide as active
+  slides[index].classList.add("active");
+  dots[index].classList.add("active");
+
+  // Handle slide transitions with proper cleanup
+  const previousSlide = slides[currentSlide];
+  const nextSlide = slides[index];
+
+  if (direction === "next") {
+    // Previous slide moves to left
+    if (currentSlide !== index) {
+      previousSlide.classList.add("prev");
+    }
+  } else if (direction === "prev") {
+    // Previous slide moves to right
+    if (currentSlide !== index) {
+      previousSlide.classList.add("next");
+    }
+  }
+
+  // Play the video of the active slide
+  const activeVideo = slides[index].querySelector("video");
+  const allVideos = document.querySelectorAll("video");
+
+  // Pause all videos first
+  allVideos.forEach((video) => {
+    video.pause();
+    video.currentTime = 0;
+  });
+
+  // Play the active video
+  if (activeVideo) {
+    activeVideo.play();
+  }
+
+  currentSlide = index;
+
+  // Reset transition flag and clean up classes
+  setTimeout(() => {
+    slides.forEach((slide) => {
+      slide.classList.remove("prev", "next");
+    });
+    isTransitioning = false;
+  }, 800);
+}
+
+function nextSlide() {
+const next = (currentSlide + 1) % totalSlides;
+updateSlide(next, "next");
+}
+
+function prevSlide() {
+const prev = (currentSlide - 1 + totalSlides) % totalSlides;
+updateSlide(prev, "prev");
+}
+
+function startAutoSlide() {
+autoSlideInterval = setInterval(nextSlide, 15000); // 15 seconds (slower)
+}
+
+function stopAutoSlide() {
+clearInterval(autoSlideInterval);
+}
+
+function resetAutoSlide() {
+stopAutoSlide();
+startAutoSlide();
+}
+
+// Event listeners
+nextBtn.addEventListener("click", () => {
+nextSlide();
+resetAutoSlide();
+});
+
+prevBtn.addEventListener("click", () => {
+prevSlide();
+resetAutoSlide();
+});
+
+dots.forEach((dot, index) => {
+dot.addEventListener("click", () => {
+if (index > currentSlide) {
+updateSlide(index, "next");
+} else if (index < currentSlide) {
+updateSlide(index, "prev");
+}
+resetAutoSlide();
+});
+});
+
+// Touch/swipe functionality for mobile
+let startX = 0;
+let endX = 0;
+
+document.addEventListener("touchstart", (e) => {
+startX = e.changedTouches[0].screenX;
+});
+
+document.addEventListener("touchend", (e) => {
+endX = e.changedTouches[0].screenX;
+handleSwipe();
+});
+
+function handleSwipe() {
+const swipeThreshold = 50;
+if (endX < startX - swipeThreshold) {
+nextSlide();
+resetAutoSlide();
+}
+if (endX > startX + swipeThreshold) {
+prevSlide();
+resetAutoSlide();
+}
+}
+
+// Mouse drag functionality
+let isDragging = false;
+let mouseStartX = 0;
+
+document.addEventListener("mousedown", (e) => {
+isDragging = true;
+mouseStartX = e.clientX;
+});
+
+document.addEventListener("mousemove", (e) => {
+if (!isDragging) return;
+});
+
+document.addEventListener("mouseup", (e) => {
+if (!isDragging) return;
+isDragging = false;
+const mouseEndX = e.clientX;
+const diff = mouseStartX - mouseEndX;
+
+if (Math.abs(diff) > 50) {
+if (diff > 0) {
+nextSlide();
+} else {
+prevSlide();
+}
+resetAutoSlide();
+}
+});
+
+// Pause auto-slide when user hovers over the carousel
+document
+.querySelector(".main-section")
+.addEventListener("mouseenter", stopAutoSlide);
+document
+.querySelector(".main-section")
+.addEventListener("mouseleave", startAutoSlide);
+
+// Initialize carousel
+updateSlide(0);
+startAutoSlide();
+
+// Section navigation functionality
+document.addEventListener("DOMContentLoaded", function () {
+const sectionNavItems = document.querySelectorAll(".section-nav-item");
+const sections = document.querySelectorAll("section[id]");
+const sectionNav = document.getElementById("sectionNav");
+
+// Function to check if we're in build, operate, or run sections
+function checkSectionVisibility() {
+const buildSection = document.getElementById("build");
+const operateSection = document.getElementById("operate");
+const runSection = document.getElementById("run");
+const scrollPosition = window.pageYOffset;
+
+const buildTop = buildSection.offsetTop - 200;
+const buildBottom = buildSection.offsetTop + buildSection.offsetHeight;
+const operateTop = operateSection.offsetTop - 200;
+const operateBottom = operateSection.offsetTop + operateSection.offsetHeight;
+const runTop = runSection.offsetTop - 200;
+const runBottom = runSection.offsetTop + runSection.offsetHeight;
+
+// Show section nav if we're in any of the three sections
+if (
+(scrollPosition >= buildTop && scrollPosition <= buildBottom) ||
+(scrollPosition >= operateTop && scrollPosition <= operateBottom) ||
+(scrollPosition >= runTop && scrollPosition <= runBottom)
+) {
+sectionNav.classList.add("show");
+} else {
+sectionNav.classList.remove("show");
+}
+}
+
+// Update active nav item based on scroll position
+function updateActiveNavItem() {
+let current = "";
+sections.forEach((section) => {
+const sectionTop = section.offsetTop;
+const sectionHeight = section.clientHeight;
+if (window.pageYOffset >= sectionTop - 200) {
+current = section.getAttribute("id");
+}
+});
+
+sectionNavItems.forEach((item) => {
+item.classList.remove("active");
+if (item.getAttribute("href") === "#" + current) {
+item.classList.add("active");
+}
+});
+}
+
+// Smooth scroll to section
+sectionNavItems.forEach((item) => {
+item.addEventListener("click", function (e) {
+e.preventDefault();
+const targetId = this.getAttribute("href").substring(1);
+const targetSection = document.getElementById(targetId);
+if (targetSection) {
+targetSection.scrollIntoView({
+behavior: "smooth",
+});
+}
+});
+});
+
+// Combined scroll event listener
+window.addEventListener("scroll", function() {
+checkSectionVisibility();
+updateActiveNavItem();
+});
+
+// Force play the We Build video when it comes into view
+const buildVideo = document.getElementById("myVideo");
+if (buildVideo) {
+// Try to play the video immediately
+buildVideo.play().catch((e) => {
+console.log("Video autoplay failed:", e);
+});
+
+// Use Intersection Observer to play video when section is visible
+const observer = new IntersectionObserver(
+(entries) => {
+entries.forEach((entry) => {
+if (entry.isIntersecting) {
+buildVideo.play().catch((e) => {
+console.log("Video play failed:", e);
+});
+} else {
+buildVideo.pause();
+}
+});
+},
+{ threshold: 0.5 }
+);
+
+observer.observe(document.getElementById("build"));
+
+// Also try to play on user interaction
+document.addEventListener(
+"click",
+function () {
+if (buildVideo.paused) {
+buildVideo.play().catch((e) => {
+console.log("Video play on click failed:", e);
+});
+}
+},
+{ once: true }
+);
+}
+
+// Handle Operate and Run videos
+const operateVideo = document.getElementById("operateVideo");
+const runVideo = document.getElementById("runVideo");
+
+if (operateVideo) {
+// Try to play the video immediately
+operateVideo.play().catch((e) => {
+console.log("Operate video autoplay failed:", e);
+});
+
+// Use Intersection Observer to play video when section is visible
+const operateObserver = new IntersectionObserver(
+(entries) => {
+entries.forEach((entry) => {
+if (entry.isIntersecting) {
+operateVideo.play().catch((e) => {
+console.log("Operate video play failed:", e);
+});
+} else {
+operateVideo.pause();
+}
+});
+},
+{ threshold: 0.5 }
+);
+
+operateObserver.observe(document.getElementById("operate"));
+}
+
+if (runVideo) {
+// Try to play the video immediately
+runVideo.play().catch((e) => {
+console.log("Run video autoplay failed:", e);
+});
+
+// Use Intersection Observer to play video when section is visible
+const runObserver = new IntersectionObserver(
+(entries) => {
+entries.forEach((entry) => {
+if (entry.isIntersecting) {
+runVideo.play().catch((e) => {
+console.log("Run video play failed:", e);
+});
+} else {
+runVideo.pause();
+}
+});
+},
+{ threshold: 0.5 }
+);
+
+runObserver.observe(document.getElementById("run"));
+}
+});
+</script>
+<script
+src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"
+integrity="sha384-ndDqU0Gzau9qJ1lfW4pNLlhNTkCfHzAVBReH9diLlhNTkCfHzAVBReH9diLvGRem5+R9g2FzA8ZGN954O5Q"
+crossorigin="anonymous"
+></script>
+</body>
+</html>
